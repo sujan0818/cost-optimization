@@ -1,0 +1,111 @@
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: radial-gradient(circle at top left, #0f172a, #1e293b 80%);
+  color: #e2e8f0;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out;
+}
+body.fade-in { opacity: 1; }
+body.fade-out { opacity: 0; }
+
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(from 0deg, #2563eb, #1e3a8a, #0ea5e9, #2563eb);
+  animation: spin 12s linear infinite;
+  filter: blur(200px);
+  opacity: 0.3;
+}
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.overlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: rgba(15, 23, 42, 0.8);
+  z-index: 1;
+}
+
+.glass {
+  position: relative;
+  z-index: 2;
+  background: rgba(30, 41, 59, 0.7);
+  backdrop-filter: blur(12px);
+  border-radius: 25px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+  text-align: center;
+  padding: 50px 40px;
+  animation: fadeIn 1.5s ease-in-out;
+}
+
+.logo {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border: 2px solid #60a5fa;
+  margin-bottom: 15px;
+}
+
+h1 {
+  color: #93c5fd;
+  font-size: 2.2rem;
+  margin-bottom: 15px;
+}
+
+p {
+  color: #cbd5e1;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+.btn-main {
+  background: linear-gradient(90deg, #2563eb, #3b82f6);
+  color: white;
+  border: none;
+  padding: 12px 40px;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  box-shadow: 0 0 15px rgba(59, 130, 246, 0.4);
+}
+.btn-main:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 25px rgba(96, 165, 250, 0.8);
+  background: linear-gradient(90deg, #3b82f6, #60a5fa);
+}
+
+footer {
+  position: absolute;
+  bottom: 10px;
+  width: 100%;
+  text-align: center;
+  color: #94a3b8;
+  font-size: 0.9rem;
+  z-index: 2;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}

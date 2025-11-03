@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Cost Tracker | Home</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="hero">
+    <div class="overlay"></div>
+    <div class="content glass">
+      <img src="cost-logo.jpg" alt="Logo" class="logo" />
+      <h1>Smart Cost Tracker</h1>
+      <p>
+        Manage and optimize your business expenses <br />
+        with intelligent insights, daily and monthly analytics.
+      </p>
+      <button onclick="navigateWithFade('login.html')" class="btn-main">🚀 Get Started</button>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 Smart Cost Tracker | Designed for Performance & Style ⚡</p>
+  </footer>
+
+  <script>
+    document.body.classList.add('fade-in');
+    function navigateWithFade(url) {
+      document.body.classList.add('fade-out');
+      setTimeout(() => window.location.href = url, 500);
+    }
+  </script>
+</body>
+</html>

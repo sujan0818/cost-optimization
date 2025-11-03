@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Cost Tracker Dashboard</title>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="tracker.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+
+<body>
+  <script>
+    if (!localStorage.getItem("loggedInUser")) {
+      window.location.href = "login.html";
+    }
+  </script>
+
+  <!-- Sidebar -->
+  <aside class="sidebar glass">
+    <img src="cost-logo.jpg" class="side-logo" alt="Logo" />
+    <h2>Smart Cost Tracker</h2>
+    <nav>
+      <a href="#inputSection">➕ Add Entry</a>
+      <a href="#charts">📊 Charts</a>
+      <a href="#reports">📄 Reports</a>
+      <a href="#feedback">💬 Feedback</a>
+    </nav>
+    <button class="logout-btn" onclick="logout()">Logout</button>
+  </aside>
+
+  <!-- Main Dashboard -->
+  <main class="dashboard">
+    <header>
+      <h1>Welcome, <span id="welcomeUser"></span></h1>
+      <button class="btn-main" onclick="downloadScreenshot()">🖼️ Save Dashboard</button>
+    </header>
+
+    <!-- Summary Cards -->
+    <section class="summary-grid">
+      <div class="summary-card glass">
+        <h3>Total Entries</h3>
+        <p id="entryCount">0</p>
+      </div>
+      <div class="summary-card glass">
+        <h3>Total Original Cost</h3>
+        <p id="sumOriginal">₹0</p>
+      </div>
+      <div class="summary-card glass">
+        <h3>Total Optimized Cost</h3>
+        <p id="sumOptimized">₹0</p>
+      </div>
+      <div class="summary-card glass">
+        <h3>Total Savings</h3>
+        <p id="sumSavings">₹0</p>
+      </div>
+    </section>
+
+    <!-- Input Form -->
+    <section id="inputSection" class="input-card glass">
+      <h2>💡 Add New Cost Entry</h2>
+
+      <label>Date:</label>
+      <input type="date" id="dateInput" />
+
+      <p>Enter cost (₹) for each module:</p>
+      <div class="inputs">
+        <label>Cloud Infrastructure:</label><input type="number" id="cloud" />
+        <label>Workforce:</label><input type="number" id="workforce" />
+        <label>Data Storage:</label><input type="number" id="data" />
+        <label>Automation:</label><input type="number" id="automation" />
+        <label>Procurement:</label><input type="number" id="procurement" />
+        <label>Operations:</label><input type="number" id="operations" />
+        <label>Miscellaneous:</label><input type="number" id="misc" />
+      </div>
+
+      <label>Optimization Strategy:</label>
+      <select id="strategy">
+        <option value="10">Cloud Optimization (10%)</option>
+        <option value="15">Process Automation (15%)</option>
+        <option value="20">Workforce Efficiency (20%)</option>
+        <option value="25">Data Optimization (25%)</option>
+      </select>
+
+      <button onclick="addRecord()" class="btn-main">Add Entry</button>
+    </section>
+
+    <!-- Latest Summary -->
+    <section id="summaryBox" class="summary-card glass">
+      <h2>📊 Latest Entry Summary</h2>
+      <p id="totalBefore"></p>
+      <p id="totalAfter"></p>
+      <p id="totalSavings"></p>
+      <div id="progressBar"><div id="progressFill"></div></div>
+    </section>
+
+    <!-- Reports Section -->
+    <section id="reports" class="action-buttons">
+      <button onclick="downloadCSV()">⬇️ CSV</button>
+      <button onclick="downloadPDF()">📄 PDF</button>
+      <button onclick="clearData()">🗑️ Clear</button>
+      <button onclick="predictNextMonth()">🔮 Predict Next Month</button>
+      <p id="predictionResult"></p>
+    </section>
+
+    <!-- === NEW: FILTER BAR + PIE CHART === -->
+    <div class="filter glass">
+      <label>From: <input type="date" id="fromDate"></label>
+      <label>To: <input type="date" id="toDate"></label>
+      <button onclick="filterData()" class="btn-main">🔍 Filter</button>
+    </div>
+
+    <div class="chart-card glass">
+      <h3>💰 Cost Distribution by Module</h3>
+      <canvas id="pieChart"></canvas>
+    </div>
+
+    <!-- Charts -->
+    <section id="charts" class="charts">
+      <div class="chart-card glass">
+        <h3>📅 Daily Cost Trend</h3>
+        <canvas id="dailyChart"></canvas>
+      </div>
+      <div class="chart-card glass">
+        <h3>🗓️ Monthly Average Cost Trend</h3>
+        <canvas id="monthlyChart"></canvas>
+      </div>
+      <div class="chart-card glass">
+        <h3>📈 Combined Day & Month Trend</h3>
+        <canvas id="combinedChart"></canvas>
+      </div>
+    </section>
+
+    <!-- Feedback -->
+    <div id="feedback" class="feedback glass">
+      <h3>💬 Feedback</h3>
+      <textarea id="feedbackText" placeholder="Share your thoughts..."></textarea>
+      <button onclick="submitFeedback()">Submit</button>
+    </div>
+    <button class="btn-main feedback-btn" onclick="toggleFeedback()">💬 Feedback</button>
+
+    <footer>
+      <p>© 2025 Smart Cost Tracker | Designed for Innovation & Efficiency ⚡</p>
+    </footer>
+  </main>
+
+  <!-- Scripts -->
+  <script src="script.js"></script>
+  <script>
+    document.body.classList.add('fade-in');
+    function navigateWithFade(url) {
+      document.body.classList.add('fade-out');
+      setTimeout(() => window.location.href = url, 500);
+    }
+  </script>
+</body>
+</html>

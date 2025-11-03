@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | Smart Cost Tracker</title>
+  <link rel="stylesheet" href="login.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="auth-container glass">
+    <img src="cost-logo.jpg" alt="Logo" class="auth-logo" />
+    <h2>Welcome Back</h2>
+    <p class="subtitle">Sign in to your dashboard</p>
+
+    <input type="text" id="username" placeholder="Username" />
+    <input type="password" id="password" placeholder="Password" />
+    <button onclick="login()" class="btn-main">Login</button>
+    <p id="error" class="error"></p>
+
+    <p class="link">Don’t have an account? <a href="#" onclick="navigateWithFade('signup.html')">Create one</a></p>
+  </div>
+
+  <script>
+    document.body.classList.add('fade-in');
+    function navigateWithFade(url) {
+      document.body.classList.add('fade-out');
+      setTimeout(() => window.location.href = url, 500);
+    }
+
+    function login() {
+      const user = document.getElementById("username").value.trim();
+      const pass = document.getElementById("password").value.trim();
+      const users = JSON.parse(localStorage.getItem("users") || "[]");
+      const found = users.find(u => u.username === user && u.password === pass);
+
+      if (found) {
+        localStorage.setItem("loggedInUser", user);
+        navigateWithFade("tracker.html");
+      } else {
+        document.getElementById("error").textContent = "❌ Invalid username or password.";
+      }
+    }
+  </script>
+</body>
+</html>
